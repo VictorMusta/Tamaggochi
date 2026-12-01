@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#7c5cff">
+<title>Tamaggochi</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <!-- Chargement -->
+  <section id="loading" class="screen active">
+    <h1>Tamaggochi</h1>
+    <canvas id="loadPet" width="160" height="160"></canvas>
+    <div class="bar"><div id="loadBar"></div></div>
+    <p id="loadText">Chargement…</p>
+  </section>
+
+  <!-- Titre -->
+  <section id="title" class="screen">
+    <h1>Tamaggochi</h1>
+    <canvas id="titlePet" width="200" height="200"></canvas>
+    <input id="nameInput" maxlength="12" placeholder="Nom de ton compagnon" autocomplete="off">
+    <button id="startBtn" class="big">Jouer</button>
+  </section>
+
+  <!-- Maison -->
+  <section id="home" class="screen">
+    <header>
+      <span id="petName"></span>
+      <span id="coins">🪙 0</span>
+      <button id="muteBtn" aria-label="Son">🔊</button>
+    </header>
+    <div class="stats">
+      <div class="stat"><i>🍖</i><div class="bar"><div id="sHunger"></div></div></div>
+      <div class="stat"><i>😊</i><div class="bar"><div id="sJoy"></div></div></div>
+      <div class="stat"><i>⚡</i><div class="bar"><div id="sEnergy"></div></div></div>
+    </div>
+    <canvas id="room" width="360" height="360"></canvas>
+    <p id="speech"></p>
+    <nav>
+      <button data-act="feed">🍎<span>Manger</span></button>
+      <button data-act="play">🎮<span>Jeux</span></button>
+      <button data-act="sleep">💤<span>Dormir</span></button>
+      <button data-act="shop">🛍️<span>Boutique</span></button>
+    </nav>
+  </section>
+
+  <!-- Boutique -->
+  <section id="shop" class="screen">
+    <header><button class="back">←</button><span>Boutique</span><span id="coins2">🪙 0</span></header>
+    <div id="shopTabs"></div>
+    <div id="shopList"></div>
+  </section>
+
+  <!-- Menu jeux -->
+  <section id="games" class="screen">
+    <header><button class="back">←</button><span>Mini-jeux</span><span></span></header>
+    <div class="menu">
+      <button data-game="catch">🧺 Attrape-fruits</button>
+      <button data-game="memory">🃏 Mémoire</button>
+      <button data-game="reflex">⚡ Réflexes</button>
+    </div>
+  </section>
+
+  <!-- Jeu -->
+  <section id="game" class="screen">
+    <header><button id="quitGame">←</button><span id="gameTitle"></span><span id="gameScore">0</span></header>
+    <canvas id="gameCanvas" width="360" height="480"></canvas>
+  </section>
+
+  <!-- Résultat -->
+  <section id="result" class="screen">
+    <h2 id="resTitle"></h2>
+    <p id="resText"></p>
+    <button id="resOk" class="big">OK</button>
+  </section>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
